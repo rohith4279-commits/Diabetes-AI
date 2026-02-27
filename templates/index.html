@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-Powered Diabetes Intelligence System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <!-- Processing Overlay -->
+  <div id="processingOverlay" class="processing-overlay is-hidden" aria-live="polite" aria-busy="true">
+    <div class="processing-card">
+      <div class="hero-logo logo-rotate">
+        <img class="brand-logo-img" src="{{ url_for('static', filename='brand-logo.png') }}" alt="AI Diabetes System Logo" />
+      </div>
+      <h2>Analyzing Patient Data...</h2>
+      <div class="scan-track"><div class="scan-line"></div></div>
+      <div class="processing-spinner"></div>
+    </div>
+  </div>
+
+  <!-- Futuristic Background -->
+  <div class="bg-layer"></div>
+  <div class="hex-layer"></div>
+  <div class="energy-wave wave-main"></div>
+  <div class="energy-wave wave-main-2"></div>
+
+  <main id="appRoot" class="app-shell app-visible">
+    <header class="top-hero">
+      <div class="hero-logo">
+        <img class="brand-logo-img" src="{{ url_for('static', filename='brand-logo.png') }}" alt="AI Diabetes System Logo" />
+      </div>
+      <h1>AI-POWERED DIABETES<br />INTELLIGENCE SYSTEM</h1>
+      <p class="hero-subtext">Clinical decision support for fast, reliable diabetes risk assessment</p>
+      <div class="hero-underline"></div>
+    </header>
+
+    <section class="panel-wrap">
+      <section class="holo-panel">
+        <div class="panel-head">
+          <h2>Patient Diagnostic Analysis</h2>
+          <span class="panel-chip">SESSION: ACTIVE</span>
+        </div>
+        <p class="panel-help">Fill in patient demographics and clinical indicators, then generate assessment.</p>
+
+        <form id="manualForm" class="manual-grid" autocomplete="off">
+          <label>
+            Gender
+            <select name="gender" required>
+              <option value="">Select</option>
+              <option value="female">Female</option>
+              <option value="male">Male</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+
+          <label>
+            Age
+            <input type="number" name="age" min="0" max="120" step="1" required />
+          </label>
+
+          <label>
+            Hypertension
+            <select name="hypertension" required>
+              <option value="0">No</option>
+              <option value="1">Yes</option>
+            </select>
+          </label>
+
+          <label>
+            Heart Disease
+            <select name="heart_disease" required>
+              <option value="0">No</option>
+              <option value="1">Yes</option>
+            </select>
+          </label>
+
+          <label>
+            Smoking History
+            <select name="smoking_history" required>
+              <option value="">Select</option>
+              <option value="never">Never</option>
+              <option value="former">Former</option>
+              <option value="current">Current</option>
+              <option value="not current">Not Current</option>
+              <option value="ever">Ever</option>
+              <option value="no info">No Info</option>
+            </select>
+          </label>
+
+          <label>
+            BMI
+            <input type="number" name="bmi" min="10" max="80" step="0.1" required />
+          </label>
+
+          <label>
+            HbA1c Level
+            <input type="number" name="HbA1c_level" min="3" max="20" step="0.1" required />
+          </label>
+
+          <label>
+            Blood Glucose Level
+            <input type="number" name="blood_glucose_level" min="40" max="500" step="1" required />
+          </label>
+
+          <button type="submit" class="holo-btn ripple" id="manualPredictBtn">
+            <span class="btn-label">Generate Assessment</span>
+            <span class="spinner hidden" aria-hidden="true"></span>
+          </button>
+        </form>
+      </section>
+    </section>
+
+    <section class="panel-wrap">
+      <section class="holo-panel">
+        <div class="panel-head">
+          <h2>Upload Patient Data</h2>
+          <span class="panel-chip">BATCH MODE</span>
+        </div>
+        <p class="panel-help">Upload CSV/XLSX files for batch predictions while preserving patient order.</p>
+
+        <div class="upload-grid">
+          <form id="csvForm" class="upload-area" enctype="multipart/form-data">
+            <p class="upload-title">Drag and drop file here</p>
+            <p class="upload-sub">Supported formats: CSV, XLSX</p>
+            <input type="file" id="csvFile" name="file" accept=".csv,.xlsx" required />
+            <button type="submit" class="holo-btn ripple" id="csvPredictBtn">
+              <span class="btn-label">Run Batch Prediction</span>
+              <span class="spinner hidden" aria-hidden="true"></span>
+            </button>
+            <div id="uploadMeta" class="upload-meta"></div>
+          </form>
+
+          <aside class="recent-list">
+            <h3>Recent Uploads</h3>
+            <ul id="recentUploads">
+              
+            </ul>
+          </aside>
+        </div>
+      </section>
+    </section>
+
+    <section id="resultSection" class="results-panel hidden" aria-live="polite">
+      <div class="panel-head">
+        <h2>Prediction Results</h2>
+        <span id="resultSummary" class="panel-chip">0 record(s)</span>
+      </div>
+      <div id="resultCards" class="result-cards"></div>
+    </section>
+
+    <p id="globalMessage" class="global-message"></p>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Python cache/venv
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Runtime/generated
+uploads/
+*.log
+.env
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
